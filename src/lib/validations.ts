@@ -25,6 +25,10 @@ export const RESERVED_SLUGS = [
 	"favicon",
 ];
 
+export function isReservedSlug(slug: string): boolean {
+	return RESERVED_SLUGS.includes(slug.toLowerCase());
+}
+
 export const slugSchema = z
 	.string()
 	.min(3, "Username must be at least 3 characters")
