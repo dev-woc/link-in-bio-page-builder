@@ -1,5 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { linkItemSchema, profileSchema, reorderSchema, slugSchema } from "../validations";
+import {
+	isReservedSlug,
+	linkItemSchema,
+	profileSchema,
+	reorderSchema,
+	slugSchema,
+} from "../validations";
+
+describe("isReservedSlug", () => {
+	it("returns true for a reserved slug", () => {
+		expect(isReservedSlug("admin")).toBe(true);
+	});
+
+	it("returns false for a non-reserved slug", () => {
+		expect(isReservedSlug("cole")).toBe(false);
+	});
+
+	it("matches reserved slugs case-insensitively", () => {
+		expect(isReservedSlug("AdMiN")).toBe(true);
+	});
+});
 
 describe("slugSchema", () => {
 	it("accepts valid slugs", () => {
